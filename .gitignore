@@ -1,0 +1,26 @@
+# Agent definitions
+.agents/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.local
+
+# Caches
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Vercel
+.vercel/
+
+# OS / editor
+.DS_Store
+Thumbs.db

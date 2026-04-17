@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sunlight-tracker
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false   # Set in Render dashboard, not committed
+      - key: CORS_ALLOW_ORIGINS
+        value: "*"
+      - key: LOG_JSON
+        value: "true"

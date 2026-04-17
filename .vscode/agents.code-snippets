@@ -1,0 +1,56 @@
+{
+  "Agent Invocations": {
+    "invoke-orchestrator": {
+      "prefix": "@orchestrator",
+      "body": [
+        "@orchestrator",
+        "Task: ${1:describe the task}",
+        "",
+        "Context: ${2:provide context}"
+      ],
+      "description": "Invoke the Orchestrator agent"
+    },
+    "invoke-planner": {
+      "prefix": "@planner",
+      "body": [
+        "@planner",
+        "Feature: ${1:feature name}",
+        "",
+        "Requirements:",
+        "- ${2:requirement 1}"
+      ],
+      "description": "Invoke the Planner agent"
+    },
+    "invoke-builder": {
+      "prefix": "@builder",
+      "body": [
+        "@builder",
+        "Implement: ${1:component name}",
+        "",
+        "Specifications: ${2:detailed specs}"
+      ],
+      "description": "Invoke the Builder agent"
+    },
+    "invoke-tester": {
+      "prefix": "@tester",
+      "body": [
+        "@tester",
+        "Test: ${1:component/feature}",
+        "",
+        "Test Scenarios:",
+        "- ${2:scenario 1}"
+      ],
+      "description": "Invoke the Tester agent"
+    },
+    "invoke-reviewer": {
+      "prefix": "@reviewer",
+      "body": [
+        "@reviewer",
+        "Review: ${1:file/component path}",
+        "",
+        "Focus Areas: ${2:security/performance/maintainability}"
+      ],
+      "description": "Invoke the Reviewer agent"
+    }
+  }
+}

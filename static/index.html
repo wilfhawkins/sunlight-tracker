@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seattle Sunny Patios</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Seattle Sunny Patios</h1>
+      <div class="controls">
+        <label>
+          When:
+          <input type="datetime-local" id="when" />
+        </label>
+        <label>
+          <input type="checkbox" id="sunny-only" />
+          Sunny only
+        </label>
+        <button id="now">Now</button>
+        <button id="locate">📍 Near me</button>
+        <button id="refresh">Refresh</button>
+        <span class="muted" id="meta"></span>
+      </div>
+    </header>
+
+    <main>
+      <div id="map"></div>
+      <aside id="list">
+        <p class="muted">Loading…</p>
+      </aside>
+    </main>
+
+    <footer>
+      <small>
+        Sun via <code>astral</code>. Building shadows from
+        Seattle Open Data (LIDAR heights) with OSM fallback. Cloud cover from
+        Open-Meteo. Venues from Google Places. Score = (sun overhead) ×
+        (1 − cloud cover).
+      </small>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
