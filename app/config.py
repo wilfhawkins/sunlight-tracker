@@ -21,6 +21,9 @@ class Settings(BaseSettings):
         "Building_Outlines/FeatureServer/0/query"
     )
     use_seattle_buildings: bool = True
+    # Disable shadow modeling on memory/CPU-constrained hosts (e.g. Render free tier).
+    # When false, sun is considered visible whenever the sun is above the horizon.
+    enable_shadows: bool = True
 
     # Weather
     open_meteo_url: str = "https://api.open-meteo.com/v1/forecast"

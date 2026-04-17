@@ -175,6 +175,9 @@ async def load_buildings(
     client: httpx.AsyncClient | None = None,
 ) -> BuildingIndex:
     """Load buildings from the best available source and build a spatial index."""
+    if not settings.enable_shadows:
+        log.info("buildings_skipped", reason="shadows_disabled")
+        return BuildingIndex.build(lat, lng, [])
     raw: list[dict[str, Any]] | None = None
     source = "overpass"
     if settings.use_seattle_buildings:

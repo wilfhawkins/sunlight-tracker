@@ -15,3 +15,9 @@ services:
         value: "*"
       - key: LOG_JSON
         value: "true"
+      # Render free tier: skip building-shadow modeling (memory + timeout).
+      # Sun visibility is then approximated as 'sun is above horizon'.
+      - key: ENABLE_SHADOWS
+        value: "false"
+      - key: USE_SEATTLE_BUILDINGS
+        value: "false"
